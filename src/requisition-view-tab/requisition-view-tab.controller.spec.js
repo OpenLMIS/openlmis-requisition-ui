@@ -525,7 +525,7 @@ describe('ViewTabController', function() {
                 expect(this.vm.filteredItems).toEqual([lineItems[1]]);
             });
 
-            it('should reload the page with the choice when it is changed', function() {
+            it('should reload the page with the choice in place of the current URL when it is changed', function() {
                 spyOn(this.$state, 'go');
                 spyOn(this.requisitionCacheService, 'cacheRequisition');
                 this.initController();
@@ -536,6 +536,8 @@ describe('ViewTabController', function() {
                 expect(this.requisitionCacheService.cacheRequisition).toHaveBeenCalledWith(this.requisition);
                 expect(this.$state.go).toHaveBeenCalledWith(this.$state.current.name, {
                     showSkippedLineItems: false
+                }, {
+                    location: 'replace'
                 });
             });
 
