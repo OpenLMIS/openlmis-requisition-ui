@@ -735,12 +735,15 @@
          *
          * @description
          * Caches the requisition and reloads the page with the choice in the URL, so it stays in effect after
-         * a page change or a reload of the requisition, for example after a sync.
+         * a page change or a reload of the requisition, for example after a sync. The URL is replaced, so the
+         * browser's Back button does not step through the checkbox changes.
          */
         vm.showSkippedLineItemsChanged = function() {
             cacheRequisition();
             $state.go($state.current.name, {
                 showSkippedLineItems: vm.showSkippedLineItems
+            }, {
+                location: 'replace'
             });
         };
 
